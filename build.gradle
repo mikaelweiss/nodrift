@@ -3,7 +3,10 @@ plugins {
 	id 'com.modrinth.minotaur' version '2.9.0'
 }
 
-version = project.mod_version
+def minecraftVersion = property('minecraft_version')
+
+version = "${project.mod_version}+${minecraftVersion}"
+base.archivesName = 'nodrift'
 group = project.maven_group
 
 repositories {
@@ -25,7 +28,7 @@ loom {
 }
 
 dependencies {
-	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	minecraft "com.mojang:minecraft:${minecraftVersion}"
 	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
 
 	// Compile-time only, for the Mod Menu settings screen entrypoint.
@@ -33,11 +36,11 @@ dependencies {
 }
 
 processResources {
-	def version = project.version
-	inputs.property "version", version
+	def props = [version: project.version, minecraft_range: project.property('minecraft_range')]
+	inputs.properties props
 
 	filesMatching("fabric.mod.json") {
-		expand "version": version
+		expand props
 	}
 }
 
@@ -51,7 +54,7 @@ java {
 }
 
 jar {
-	from("LICENSE")
+	from(rootProject.file("LICENSE"))
 }
 
 modrinth {
@@ -61,7 +64,7 @@ modrinth {
 	versionName = "NoDrift ${project.version}"
 	versionType = 'release'
 	uploadFile = tasks.jar
-	gameVersions = ['26.3']
+	gameVersions = [minecraftVersion]
 	loaders = ['fabric']
 	syncBodyFrom = rootProject.file('MODRINTH.md').text
 }

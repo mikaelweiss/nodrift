@@ -2,7 +2,7 @@
 
 A client-side Fabric mod that tames the drift of creative-mode flight. Release the movement keys and you stop — with exactly as much glide as you want, configurable from full vanilla drift down to an instant stop.
 
-Built for Minecraft **26.3**.
+Built for Minecraft **26.3** and **26.4**.
 
 ![icon](icon-512.png)
 
@@ -18,15 +18,15 @@ The slider lives in the mod's settings screen, reachable through [Mod Menu](http
 ./gradlew build
 ```
 
-The jar lands in `build/libs/`. Requires Java 25.
+The jars land in `versions/<minecraft version>/build/libs/`. Requires Java 25.
 
 ## Publishing to Modrinth
 
 ```sh
-MODRINTH_TOKEN=<your-token> ./gradlew modrinth
+MODRINTH_TOKEN=<your-token> ./gradlew :26.3:modrinth :26.4:modrinth
 ```
 
-Uploads the built jar as a new version of the [no-drift](https://modrinth.com/mod/no-drift) project and syncs the project description from `MODRINTH.md`.
+Uploads one jar per Minecraft version to the [no-drift](https://modrinth.com/mod/no-drift) project and syncs the project description from `MODRINTH.md`.
 
 ### Set the environment on every new version
 
